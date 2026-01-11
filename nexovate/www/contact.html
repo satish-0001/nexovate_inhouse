@@ -9,24 +9,112 @@
 
     <div style="max-width: 600px; margin: 4rem auto;" class="animate-up delay-1">
         <div class="card">
-            <form class="contact-form">
+            <div class="message-box"
+                style="display:none; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; text-align: center;"></div>
+            <form id="contact-form" class="contact-form" style="position: relative; z-index: 10;">
                 <div style="margin-bottom: 1.5rem;">
                     <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Name</label>
-                    <input type="text"
+                    <input type="text" id="full_name" name="full_name"
                         style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white; border-radius: 8px;">
                 </div>
                 <div style="margin-bottom: 1.5rem;">
                     <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Email</label>
-                    <input type="email"
+                    <input type="email" id="email" name="email"
                         style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white; border-radius: 8px;">
                 </div>
                 <div style="margin-bottom: 1.5rem;">
                     <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Message</label>
-                    <textarea rows="5"
+                    <textarea rows="5" id="message" name="message"
                         style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white; border-radius: 8px;"></textarea>
                 </div>
                 <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
             </form>
+
+            <script>
+                window.csrf_token = "{{ frappe.session.csrf_token }}";
+                document.addEventListener('DOMContentLoaded', function () {
+                    const form = document.getElementById('contact-form');
+                    form.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        const btn = form.querySelector('button[type="submit"]');
+                        const msgBox = document.querySelector('.message-box');
+
+                        // Reset message
+                        msgBox.style.display = 'none';
+                        msgBox.className = 'message-box';
+
+                        const formData = {
+                            full_name: document.getElementById('full_name').value,
+                            email: document.getElementById('email').value,
+                            message: document.getElementById('message').value
+                        };
+
+                        if (!formData.full_name || !formData.email || !formData.message) {
+                            msgBox.innerText = "All fields are required.";
+                            msgBox.style.background = 'rgba(255, 0, 0, 0.2)';
+                            msgBox.style.color = '#ff6b6b';
+                            msgBox.style.display = 'block';
+                            return;
+                        }
+
+                        btn.disabled = true;
+                        const originalText = btn.innerText;
+                        btn.innerText = "Sending...";
+
+                        fetch('/api/method/nexovate.www.contact.submit_contact_form', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-Frappe-CSRF-Token': window.csrf_token || ''
+                            },
+                            body: JSON.stringify(formData)
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                btn.disabled = false;
+                                btn.innerText = originalText;
+
+                                if (data.message) {
+                                    msgBox.innerText = "Message Sent Successfully!";
+                                    msgBox.style.background = 'rgba(0, 255, 0, 0.2)';
+                                    msgBox.style.color = '#51cf66';
+                                    msgBox.style.display = 'block';
+                                    form.reset();
+                                } else if (data.exc || data._server_messages) {
+                                    console.error(data);
+                                    let errorMessage = "Error sending message.";
+                                    if (data._server_messages) {
+                                        try {
+                                            const msgs = JSON.parse(data._server_messages);
+                                            const msg = JSON.parse(msgs[0]);
+                                            errorMessage = msg.message;
+                                        } catch (e) { }
+                                    }
+                                    msgBox.innerText = errorMessage;
+                                    msgBox.style.background = 'rgba(255, 0, 0, 0.2)';
+                                    msgBox.style.color = '#ff6b6b';
+                                    msgBox.style.display = 'block';
+                                } else {
+                                    // Fallback
+                                    msgBox.innerText = "Message Sent Successfully!";
+                                    msgBox.style.background = 'rgba(0, 255, 0, 0.2)';
+                                    msgBox.style.color = '#51cf66';
+                                    msgBox.style.display = 'block';
+                                    form.reset();
+                                }
+                            })
+                            .catch(error => {
+                                btn.disabled = false;
+                                btn.innerText = originalText;
+                                console.error('Error:', error);
+                                msgBox.innerText = "Network error occurred.";
+                                msgBox.style.background = 'rgba(255, 0, 0, 0.2)';
+                                msgBox.style.color = '#ff6b6b';
+                                msgBox.style.display = 'block';
+                            });
+                    });
+                });
+            </script>
         </div>
     </div>
 
@@ -34,7 +122,7 @@
         <h3>Visit Us</h3>
         <p style="color: var(--text-secondary); margin-top: 1rem;">
             Nexovate Solutions<br>
-            Pimple Saudagar, Pune<br>
+            Baner, Pune<br>
             Maharashtra, India
         </p>
     </div>

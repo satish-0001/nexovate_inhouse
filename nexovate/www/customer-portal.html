@@ -13,18 +13,20 @@
         <div class="card">
             <h3 style="margin-bottom: 2rem;">New Customer Registration</h3>
             <!-- In a real app, this form would submit to a python handler -->
-            <form>
+            <div class="message-box"
+                style="display:none; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; text-align: center;"></div>
+            <form id="customer-form" style="position: relative; z-index: 10;">
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
                     <div style="margin-bottom: 1rem;">
                         <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Customer
                             Name</label>
-                        <input type="text" placeholder="Enter Full Name"
+                        <input type="text" id="customer_name" name="customer_name" placeholder="Enter Full Name"
                             style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white; border-radius: 8px;">
                     </div>
                     <div style="margin-bottom: 1rem;">
                         <label
                             style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Company</label>
-                        <input type="text" placeholder="Company Name"
+                        <input type="text" id="company" name="company" placeholder="Company Name"
                             style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white; border-radius: 8px;">
                     </div>
                 </div>
@@ -32,18 +34,138 @@
                 <div style="margin-bottom: 1rem;">
                     <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Email
                         Address</label>
-                    <input type="email" placeholder="email@example.com"
+                    <input type="email" id="email_address" name="email_address" placeholder="email@example.com"
                         style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white; border-radius: 8px;">
                 </div>
 
                 <div style="margin-bottom: 1.5rem;">
                     <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Address</label>
-                    <textarea rows="3" placeholder="Billing Address"
+                    <textarea rows="3" id="billing_address" name="billing_address" placeholder="Billing Address"
                         style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white; border-radius: 8px;"></textarea>
                 </div>
 
                 <button type="submit" class="btn-primary" style="width: 100%;">Create Customer</button>
             </form>
+
+            <script>
+                window.csrf_token = "{{ frappe.session.csrf_token }}";
+                document.addEventListener('DOMContentLoaded', function () {
+                    const form = document.getElementById('customer-form');
+                    form.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        const btn = form.querySelector('button[type="submit"]');
+                        const msgBox = document.querySelector('.message-box');
+
+                        // Reset message
+                        msgBox.style.display = 'none';
+                        msgBox.className = 'message-box';
+
+                        const formData = {
+                            customer_name: document.getElementById('customer_name').value,
+                            company: document.getElementById('company').value,
+                            email_address: document.getElementById('email_address').value,
+                            billing_address: document.getElementById('billing_address').value
+                        };
+
+                        if (!formData.customer_name || !formData.email_address) {
+                            msgBox.innerText = "Name and Email are required.";
+                            msgBox.style.background = 'rgba(255, 0, 0, 0.2)';
+                            msgBox.style.color = '#ff6b6b';
+                            msgBox.style.display = 'block';
+                            return;
+                        }
+
+                        btn.disabled = true;
+                        const originalText = btn.innerText;
+                        btn.innerText = "Creating...";
+
+                        fetch('/api/method/nexovate.www.customer_portal.create_customer', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-Frappe-CSRF-Token': window.csrf_token || ''
+                            },
+                            body: JSON.stringify(formData)
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                btn.disabled = false;
+                                btn.innerText = originalText;
+
+                                if (data.message) {
+                                    msgBox.innerText = "Customer Created Successfully!";
+                                    msgBox.style.background = 'rgba(0, 255, 0, 0.2)';
+                                    msgBox.style.color = '#51cf66';
+                                    msgBox.style.display = 'block';
+                                    form.reset();
+                                    setTimeout(() => window.location.reload(), 1500);
+                                } else if (data.exc || data._server_messages) {
+                                    console.error(data);
+                                    let errorMessage = "Error creating customer.";
+                                    if (data._server_messages) {
+                                        try {
+                                            const msgs = JSON.parse(data._server_messages);
+                                            const msg = JSON.parse(msgs[0]);
+                                            errorMessage = msg.message;
+                                        } catch (e) { }
+                                    }
+                                    msgBox.innerText = errorMessage;
+                                    msgBox.style.background = 'rgba(255, 0, 0, 0.2)';
+                                    msgBox.style.color = '#ff6b6b';
+                                    msgBox.style.display = 'block';
+                                } else {
+                                    // Fallback success if no error and no message (rare in frappe but possible)
+                                    msgBox.innerText = "Request processed.";
+                                    msgBox.style.background = 'rgba(0, 255, 0, 0.2)';
+                                    msgBox.style.color = '#51cf66';
+                                    msgBox.style.display = 'block';
+                                    form.reset();
+                                }
+                            })
+                            .catch(error => {
+                                btn.disabled = false;
+                                btn.innerText = originalText;
+                                console.error('Error:', error);
+                                msgBox.innerText = "Network error occurred.";
+                                msgBox.style.background = 'rgba(255, 0, 0, 0.2)';
+                                msgBox.style.color = '#ff6b6b';
+                                msgBox.style.display = 'block';
+                            });
+                    });
+                });
+            </script>
+        </div>
+
+        <div class="card animate-up delay-3" style="margin-top: 3rem;">
+            <h3 style="margin-bottom: 2rem;">Registered Customers</h3>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid var(--glass-border);">
+                            <th style="padding: 1rem; color: var(--text-secondary);">Name</th>
+                            <th style="padding: 1rem; color: var(--text-secondary);">Company</th>
+                            <th style="padding: 1rem; color: var(--text-secondary);">Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if customers %}
+                        {% for c in customers %}
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <td style="padding: 1rem; color: white;">{{ c.customer_name }}</td>
+                            <td style="padding: 1rem; color: var(--text-secondary);">{{ c.company or '-' }}</td>
+                            <td style="padding: 1rem; color: var(--text-secondary);">{{ c.email_address }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr>
+                            <td colspan="3" style="padding: 2rem; text-align: center; color: var(--text-secondary);">
+                                No customers found or database not updated.
+                            </td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </section>
