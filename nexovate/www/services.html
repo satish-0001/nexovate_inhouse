@@ -1,0 +1,43 @@
+{% extends "nexovate/templates/nexovate_base.html" %}
+
+{% block title %}Services - Nexovate Solutions{% endblock %}
+
+{% block content %}
+{% set active_page = 'services' %}
+<section class="section" style="padding-top: 15vh;">
+    <h1 class="hero-title animate-up" style="font-size: 3rem; text-align: center;">Our Services</h1>
+
+    <div class="grid" style="margin-top: 4rem;">
+        <div class="card animate-up delay-1">
+            <div class="card-icon">🛠️</div>
+            <h3>ERPNext Implementation</h3>
+            <p>End-to-end setup, configuration, and deployment of ERPNext for your organization.</p>
+        </div>
+        <div class="card animate-up delay-2">
+            <div class="card-icon">💻</div>
+            <h3>Custom Development</h3>
+            <p>Tailor-made software solutions to address your unique business challenges.</p>
+        </div>
+        <div class="card animate-up delay-3">
+            <div class="card-icon">☁️</div>
+            <h3>Cloud Migration</h3>
+            <p>Seamless migration of your legacy systems to the cloud.</p>
+        </div>
+        <div class="card animate-up delay-1">
+            <div class="card-icon">📱</div>
+            <h3>Mobile Apps</h3>
+            <p>Native and hybrid mobile applications extending your ERP's functionality.</p>
+        </div>
+        <div class="card animate-up delay-2">
+            <div class="card-icon">🔐</div>
+            <h3>Security Audits</h3>
+            <p>Ensuring your business data remains secure and compliant.</p>
+        </div>
+        <div class="card animate-up delay-3">
+            <div class="card-icon">📈</div>
+            <h3>Consulting</h3>
+            <p>Expert advice on digital transformation and process optimization.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

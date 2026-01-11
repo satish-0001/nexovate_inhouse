@@ -1,0 +1,28 @@
+{% extends "nexovate/templates/nexovate_base.html" %}
+
+{% block title %}Products - Nexovate Solutions{% endblock %}
+
+{% block content %}
+{% set active_page = 'products' %}
+<section class="section" style="padding-top: 15vh;">
+    <h1 class="hero-title animate-up" style="font-size: 3rem; text-align: center;">Our Products</h1>
+    <p style="text-align: center; color: var(--text-secondary); margin-bottom: 4rem;" class="animate-up delay-1">
+        Innovative tools designed to streamline your operations.
+    </p>
+
+    <div class="grid">
+        <div class="card animate-up delay-2">
+            <h3>Nexovate HR</h3>
+            <p>A comprehensive Human Resource Management System built on top of ERPNext.</p>
+        </div>
+        <div class="card animate-up delay-3">
+            <h3>Nexovate Retail</h3>
+            <p>POS and Inventory management tailored for the modern retail store.</p>
+        </div>
+        <div class="card animate-up delay-2">
+            <h3>Nexovate Education</h3>
+            <p>School and Learning Management System for educational institutions.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "nexovate/templates/nexovate_base.html" %}
+
+{% block title %}About Us - Nexovate Solutions{% endblock %}
+
+{% block content %}
+{% set active_page = 'about' %}
+<section class="section" style="padding-top: 15vh;">
+    <h1 class="hero-title animate-up" style="font-size: 3rem; text-align: center;">Our Story</h1>
+
+    <div style="max-width: 800px; margin: 0 auto; margin-top: 3rem;" class="animate-up delay-1">
+        <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 2rem;">
+            Located in the heart of Pune at Pimple Saudagar, <strong>Nexovate Solutions</strong> is a premier software
+            development company specializing in ERPNext implementations.
+        </p>
+        <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 2rem;">
+            Our mission is to empower businesses by providing robust, scalable, and customized software solutions that
+            drive efficiency and growth. With a team of dedicated experts, we turn complex business requirements into
+            elegant software solutions.
+        </p>
+    </div>
+
+    <div class="grid" style="margin-top: 4rem;">
+        <div class="card animate-up delay-2">
+            <h3>Our Vision</h3>
+            <p>To be the leading provider of intelligent business solutions in India.</p>
+        </div>
+        <div class="card animate-up delay-3">
+            <h3>Our Values</h3>
+            <p>Integrity, Innovation, and Customer Success are at the core of everything we do.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

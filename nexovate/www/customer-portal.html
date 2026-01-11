@@ -1,0 +1,50 @@
+{% extends "nexovate/templates/nexovate_base.html" %}
+
+{% block title %}Customer Portal - Nexovate Solutions{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 15vh;">
+    <h1 class="hero-title animate-up" style="font-size: 3rem; text-align: center;">Customer Hub</h1>
+    <p style="text-align: center; color: var(--text-secondary); margin-bottom: 4rem;" class="animate-up delay-1">
+        Create and manage customer profiles.
+    </p>
+
+    <div style="max-width: 800px; margin: 0 auto;" class="animate-up delay-2">
+        <div class="card">
+            <h3 style="margin-bottom: 2rem;">New Customer Registration</h3>
+            <!-- In a real app, this form would submit to a python handler -->
+            <form>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Customer
+                            Name</label>
+                        <input type="text" placeholder="Enter Full Name"
+                            style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white; border-radius: 8px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label
+                            style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Company</label>
+                        <input type="text" placeholder="Company Name"
+                            style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white; border-radius: 8px;">
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Email
+                        Address</label>
+                    <input type="email" placeholder="email@example.com"
+                        style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white; border-radius: 8px;">
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Address</label>
+                    <textarea rows="3" placeholder="Billing Address"
+                        style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white; border-radius: 8px;"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%;">Create Customer</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
