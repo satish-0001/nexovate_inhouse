@@ -136,37 +136,7 @@
             </script>
         </div>
 
-        <div class="card animate-up delay-3" style="margin-top: 3rem;">
-            <h3 style="margin-bottom: 2rem;">Registered Customers</h3>
-            <div style="overflow-x: auto;">
-                <table style="width: 100%; border-collapse: collapse; text-align: left;">
-                    <thead>
-                        <tr style="border-bottom: 1px solid var(--glass-border);">
-                            <th style="padding: 1rem; color: var(--text-secondary);">Name</th>
-                            <th style="padding: 1rem; color: var(--text-secondary);">Company</th>
-                            <th style="padding: 1rem; color: var(--text-secondary);">Email</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% if customers %}
-                        {% for c in customers %}
-                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                            <td style="padding: 1rem; color: white;">{{ c.customer_name }}</td>
-                            <td style="padding: 1rem; color: var(--text-secondary);">{{ c.company or '-' }}</td>
-                            <td style="padding: 1rem; color: var(--text-secondary);">{{ c.email_address }}</td>
-                        </tr>
-                        {% endfor %}
-                        {% else %}
-                        <tr>
-                            <td colspan="3" style="padding: 2rem; text-align: center; color: var(--text-secondary);">
-                                No customers found or database not updated.
-                            </td>
-                        </tr>
-                        {% endif %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
+
     </div>
 </section>
 {% endblock %}
