@@ -23,7 +23,20 @@ if (mobileToggle) {
     });
 }
 
-// 3. 3D Tilt Effect for Cards
+// 3. Highlight Header Active State
+const currentPath = window.location.pathname;
+document.querySelectorAll('.nav-links a').forEach(link => {
+    const href = link.getAttribute('href');
+    // Normalize simple paths for active state overlap between / and /home
+    const normalizedPath = currentPath === '/home' ? '/' : currentPath;
+    const normalizedHref = href === '/home' ? '/' : href;
+
+    if (normalizedPath === normalizedHref) {
+        link.classList.add('active');
+    }
+});
+
+// 4. 3D Tilt Effect for Cards
 document.querySelectorAll('.card').forEach(card => {
     card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -44,7 +57,7 @@ document.querySelectorAll('.card').forEach(card => {
     });
 });
 
-// 4. Particle Network Animation (if canvas exists)
+// 5. Particle Network Animation (if canvas exists)
 const canvas = document.getElementById('particles-canvas');
 if (canvas) {
     const ctx = canvas.getContext('2d');
@@ -127,7 +140,7 @@ if (canvas) {
     });
 }
 
-// 5. Typewriter Effect
+// 6. Typewriter Effect
 const typeWriterElements = document.querySelectorAll('.typewriter-text');
 typeWriterElements.forEach(el => {
     const text = el.getAttribute('data-text') || el.innerText;

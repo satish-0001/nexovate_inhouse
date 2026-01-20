@@ -1,0 +1,45 @@
+{% extends "nexovate/templates/nexovate_base.html" %}
+
+{% block title %}Home - Nexovate Solutions{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title animate-up">
+            Innovating for <br>
+            <span class="typewriter-text" data-text="Tomorrow"></span>
+        </h1>
+        <p class="hero-subtitle animate-up delay-1">
+            Nexovate Solutions providing World Class ERPNext Implementations and Custom Software Development.
+        </p>
+        <div class="animate-up delay-2" style="display: flex; gap: 1rem; justify-content: center;">
+            <a href="/contact" class="btn-primary">Get Started</a>
+            <a href="/services" class="btn-primary"
+                style="background: transparent; border: 1px solid var(--primary); box-shadow: none;">View Services</a>
+        </div>
+    </div>
+</section>
+
+<!-- About Snippet -->
+<section class="section">
+    <h2 class="section-title">Why Choose Us?</h2>
+    <div class="grid">
+        <div class="card">
+            <div class="card-icon">🚀</div>
+            <h3>Innovation Driven</h3>
+            <p>We leverage the latest technology to build scalable solutions that propel your business forward.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🌍</div>
+            <h3>Global Standards</h3>
+            <p>Delivering world-class quality from our base in Pune, ensuring international coding standards.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">💡</div>
+            <h3>Custom Solutions</h3>
+            <p>Tailored ERPNext implementations that fit your exact business needs, not just generic templates.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
