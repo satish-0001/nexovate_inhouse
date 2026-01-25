@@ -26,7 +26,7 @@ add_to_apps_screen = [
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/nexovate/css/nexovate.css"
-# app_include_js = "/assets/nexovate/js/nexovate.js"
+app_include_js = "/assets/nexovate/js/whatsapp_integration.js"
 
 # include js, css files in header of web template
 web_include_css = "/assets/nexovate/css/nexovate.css"

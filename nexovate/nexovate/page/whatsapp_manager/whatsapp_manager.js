@@ -5,8 +5,8 @@ frappe.pages['whatsapp-manager'].on_page_load = function (wrapper) {
         single_column: true
     });
 
-    // Load Socket.io Client from local assets (using whats_app_chatbot assets)
-    frappe.require('/assets/whats_app_chatbot/js/socket.io.min.js', function () {
+    // Load Socket.io Client from local assets (using nexovate assets)
+    frappe.require('/assets/nexovate/js/socket.io.min.js', function () {
         init_whatsapp_ui(page);
     });
 }
