@@ -323,9 +323,18 @@ function init_whatsapp_ui(page) {
     let chatsData = [];
 
     // Connection
-    const socketUrl = 'http://' + window.location.hostname + ':3000';
+    // Connection
+    // In production (HTTPS), we must connect via HTTPS or WSS.
+    // If Port 3000 is not exposed via SSL/Nginx, this will fail with Mixed Content Error.
+    // We assume the user has set up a reverse proxy or opened the port.
+    const protocol = window.location.protocol;
+    const socketUrl = protocol + '//' + window.location.hostname + ':3000';
     console.log('Connecting to', socketUrl);
-    const socket = io(socketUrl);
+
+    const socket = io(socketUrl, {
+        secure: true,
+        rejectUnauthorized: false
+    });
 
     // Initial State
     updateConnectionStatus('Connecting to WhatsApp Service...');

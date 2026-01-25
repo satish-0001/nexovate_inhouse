@@ -41,9 +41,14 @@ io.on('connection', (socket) => {
 
     // 2. Fetch Chats (Groups + Contacts)
     socket.on('fetch_chats', async () => {
-        if (!client.info) return; // Not connected
+        if (!client.info) {
+            socket.emit('status', { status: 'DISCONNECTED' });
+            return;
+        }
         try {
+            console.log('Fetching chats...');
             const chats = await client.getChats();
+            console.log(`Fetched ${chats.length} chats`);
             const formattedChats = chats.map(chat => ({
                 id: chat.id._serialized,
                 name: chat.name || chat.id.user,
@@ -55,6 +60,7 @@ io.on('connection', (socket) => {
             socket.emit('chats_list', formattedChats);
         } catch (e) {
             console.error('Error fetching chats:', e);
+            socket.emit('error', { message: 'Failed to fetch chats. Please try again.' });
         }
     });
 

@@ -1,3 +1,2 @@
-2026/01/26-01:28:34.006 a626 Reusing MANIFEST /home/satish/bench/frappe-bench/apps/nexovate/whatsapp_service/.wwebjs_auth/session/Default/Sync Data/LevelDB/MANIFEST-000001
-2026/01/26-01:28:34.014 a626 Recovering log #3
-2026/01/26-01:28:34.014 a626 Reusing old log /home/satish/bench/frappe-bench/apps/nexovate/whatsapp_service/.wwebjs_auth/session/Default/Sync Data/LevelDB/000003.log 
+2026/01/26-01:50:38.275 b557 Creating DB /home/satish/bench/frappe-bench/apps/nexovate/whatsapp_service/.wwebjs_auth/session/Default/Sync Data/LevelDB since it was missing.
+2026/01/26-01:50:38.284 b557 Reusing MANIFEST /home/satish/bench/frappe-bench/apps/nexovate/whatsapp_service/.wwebjs_auth/session/Default/Sync Data/LevelDB/MANIFEST-000001

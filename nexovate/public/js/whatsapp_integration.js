@@ -150,10 +150,14 @@ function inject_whatsapp_icon($navbar) {
 
 function init_whatsapp_socket() {
     console.log('Initializing WhatsApp Global Socket...');
-    const socketUrl = 'http://' + window.location.hostname + ':3000';
+    const protocol = window.location.protocol;
+    const socketUrl = protocol + '//' + window.location.hostname + ':3000';
 
     // We use a separate connection for the WhatsApp service
-    const socket = io(socketUrl);
+    const socket = io(socketUrl, {
+        secure: true,
+        rejectUnauthorized: false
+    });
 
     socket.on('connect', () => {
         console.log('Global: Connected to WhatsApp Service');

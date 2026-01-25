@@ -1,2 +1,2 @@
-2026/01/26-00:04:44.403 5ae0 Creating DB /home/satish/bench/frappe-bench/apps/whats_app_chatbot/whatsapp_service/.wwebjs_auth/session/Default/Extension Scripts since it was missing.
-2026/01/26-00:04:46.271 5ae0 Reusing MANIFEST /home/satish/bench/frappe-bench/apps/whats_app_chatbot/whatsapp_service/.wwebjs_auth/session/Default/Extension Scripts/MANIFEST-000001
+2026/01/26-01:50:38.362 b564 Creating DB /home/satish/bench/frappe-bench/apps/nexovate/whatsapp_service/.wwebjs_auth/session/Default/Extension Scripts since it was missing.
+2026/01/26-01:50:38.373 b564 Reusing MANIFEST /home/satish/bench/frappe-bench/apps/nexovate/whatsapp_service/.wwebjs_auth/session/Default/Extension Scripts/MANIFEST-000001
