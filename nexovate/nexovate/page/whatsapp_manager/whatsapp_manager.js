@@ -408,6 +408,8 @@ function init_whatsapp_ui(page) {
                 $status.text('Scan QR Code to Link Device');
                 $qr.show();
                 if (data.qr) $('#wa-qr-image').attr('src', data.qr);
+                // Clear loading state
+                $('#wa-chat-list').html('<div class="wa-loading" style="padding:20px; text-align:center;">Please link device first.</div>');
                 break;
             case 'DISCONNECTED':
                 $status.text('Disconnected');
