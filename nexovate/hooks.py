@@ -17,7 +17,6 @@ add_to_apps_screen = [
 		"logo": "/assets/nexovate/logo.png",
 		"title": "Nexovate",
 		"route": "/nexovate",
-		"has_permission": "nexovate.api.permission.has_app_permission"
 	}
 ]
 
