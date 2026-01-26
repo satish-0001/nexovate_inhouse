@@ -150,14 +150,26 @@ function inject_whatsapp_icon($navbar) {
 
 function init_whatsapp_socket() {
     console.log('Initializing WhatsApp Global Socket...');
-    const protocol = window.location.protocol;
-    const socketUrl = protocol + '//' + window.location.hostname + ':3000';
+
+    // Connection Strategy:
+    // 1. Localhost: Connect directly to Port 3000
+    // 2. Production: Connect to current origin with path /whatsapp.io (via Nginx Proxy)
+    let socketUrl;
+    let socketOptions = {
+        path: '/whatsapp.io',
+        transports: ['websocket', 'polling']
+    };
+
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        socketUrl = 'http://localhost:3000';
+    } else {
+        socketUrl = window.location.origin;
+        socketOptions.secure = true;
+        socketOptions.rejectUnauthorized = false;
+    }
 
     // We use a separate connection for the WhatsApp service
-    const socket = io(socketUrl, {
-        secure: true,
-        rejectUnauthorized: false
-    });
+    const socket = io(socketUrl, socketOptions);
 
     socket.on('connect', () => {
         console.log('Global: Connected to WhatsApp Service');

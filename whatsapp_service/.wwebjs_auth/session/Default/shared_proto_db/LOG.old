@@ -1,2 +1,3 @@
-2026/01/26-01:50:38.410 b565 Creating DB /home/satish/bench/frappe-bench/apps/nexovate/whatsapp_service/.wwebjs_auth/session/Default/shared_proto_db since it was missing.
-2026/01/26-01:50:38.426 b565 Reusing MANIFEST /home/satish/bench/frappe-bench/apps/nexovate/whatsapp_service/.wwebjs_auth/session/Default/shared_proto_db/MANIFEST-000001
+2026/01/26-16:42:56.934 da8a Reusing MANIFEST /home/satish/bench/frappe-bench/apps/nexovate/whatsapp_service/.wwebjs_auth/session/Default/shared_proto_db/MANIFEST-000001
+2026/01/26-16:42:56.935 da8a Recovering log #3
+2026/01/26-16:42:56.936 da8a Reusing old log /home/satish/bench/frappe-bench/apps/nexovate/whatsapp_service/.wwebjs_auth/session/Default/shared_proto_db/000003.log 

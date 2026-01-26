@@ -6,6 +6,7 @@ const http = require('http');
 const PORT = 3000;
 const app = http.createServer();
 const io = new Server(app, {
+    path: '/whatsapp.io', // Custom path for Nginx Proxying
     cors: {
         origin: "*",
         methods: ["GET", "POST"]
