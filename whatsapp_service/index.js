@@ -43,7 +43,8 @@ io.on('connection', (socket) => {
     // 2. Fetch Chats (Groups + Contacts)
     socket.on('fetch_chats', async () => {
         if (!client.info) {
-            socket.emit('status', { status: 'DISCONNECTED' });
+            console.log('Client not ready, ignoring fetch_chats');
+            // Do not emit DISCONNECTED, as we might be INITIALIZING
             return;
         }
         try {

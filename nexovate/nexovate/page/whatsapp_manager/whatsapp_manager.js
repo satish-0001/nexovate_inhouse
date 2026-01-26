@@ -432,6 +432,12 @@ function init_whatsapp_ui(page) {
         const $status = $('#wa-connection-status');
 
         switch (data.status) {
+            case 'INITIALIZING':
+                $status.text('Initializing WhatsApp...');
+                $qr.hide();
+                // Show a spinner in the empty area?
+                $('#wa-qr-image').attr('src', '');
+                break;
             case 'CONNECTED':
                 $status.text('Connected as ' + (data.user || 'User'));
                 $qr.hide();

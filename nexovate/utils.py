@@ -4,18 +4,39 @@ import subprocess
 @frappe.whitelist()
 def restart_whatsapp_service():
     """
-    Restarts the WhatsApp Node.js service by killing the process.
-    Supervisor or PM2 is expected to auto-restart it.
+    Restarts the WhatsApp Node.js service.
+    1. Kills existing process.
+    2. Starts a new one (acting like a Supervisor).
     """
+    import time
+    import os
+    
     try:
-        # Use pkill to find and kill the node process running index.js
-        # We filter by the full command line to avoid killing other node processes
-        subprocess.run(['pkill', '-f', 'node index.js'], check=True)
-        return {"status": "success", "message": "Service restart initiated"}
-    except subprocess.CalledProcessError:
-        # pkill returns non-zero if no process matched, which basically means it's already stopped
-        # so we can consider this a "success" in terms of ensuring it's not running
-        return {"status": "success", "message": "Service was not running"}
+        # 1. Kill existing
+        subprocess.run(['pkill', '-f', 'node index.js'], check=False)
+        time.sleep(2) # Wait for cleanup
+        
+        # 2. Start new process (Detached)
+        service_path = frappe.get_app_path("nexovate", "../whatsapp_service/index.js")
+        service_dir = os.path.dirname(service_path)
+        
+        # Log paths for debugging
+        frappe.log_error(f"Restarting Service at: {service_path}")
+
+        # Determine Node path (fallback to 'node')
+        node_bin = subprocess.run(['which', 'node'], capture_output=True, text=True).stdout.strip() or 'node'
+        
+        # Spawn detached process
+        subprocess.Popen(
+            [node_bin, 'index.js'],
+            cwd=service_dir,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True # Detach
+        )
+
+        return {"status": "success", "message": "Service restarted successfully"}
+
     except Exception as e:
         frappe.log_error(f"Error restarting WhatsApp service: {str(e)}")
         return {"status": "error", "message": str(e)}

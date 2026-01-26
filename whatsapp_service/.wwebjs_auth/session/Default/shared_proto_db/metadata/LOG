@@ -1,3 +1,3 @@
-2026/01/26-17:16:42.494 f54a Reusing MANIFEST /home/satish/bench/frappe-bench/apps/nexovate/whatsapp_service/.wwebjs_auth/session/Default/shared_proto_db/metadata/MANIFEST-000001
-2026/01/26-17:16:42.495 f54a Recovering log #3
-2026/01/26-17:16:42.495 f54a Reusing old log /home/satish/bench/frappe-bench/apps/nexovate/whatsapp_service/.wwebjs_auth/session/Default/shared_proto_db/metadata/000003.log 
+2026/01/26-17:43:18.318 10d8b Reusing MANIFEST /home/satish/bench/frappe-bench/apps/nexovate/whatsapp_service/.wwebjs_auth/session/Default/shared_proto_db/metadata/MANIFEST-000001
+2026/01/26-17:43:18.318 10d8b Recovering log #3
+2026/01/26-17:43:18.319 10d8b Reusing old log /home/satish/bench/frappe-bench/apps/nexovate/whatsapp_service/.wwebjs_auth/session/Default/shared_proto_db/metadata/000003.log 
