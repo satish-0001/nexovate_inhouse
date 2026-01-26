@@ -94,16 +94,27 @@ io.on('connection', (socket) => {
             console.log('Received send_message request:', data);
             let { chatId, message } = data;
 
-            // Auto-format simple numbers to WhatsApp ID
-            if (chatId && !chatId.includes('@')) {
+            // SANITIZE: Remove all non-numeric characters (spaces, +, -)
+            // But handle Group IDs (which have -) differently? 
+            // Usually group IDs are numbers-number@g.us. 
+            // User seems to be chatting with a person (+91...). 
+            // Safe bet: if it ends in @c.us or doesn't have @, strictly numbers.
+
+            if (!chatId.includes('@')) {
+                // Formatting a phone number
+                chatId = chatId.replace(/\D/g, ''); // Remove non-digits
                 chatId = chatId + '@c.us';
+            } else if (chatId.endsWith('@c.us')) {
+                // Ensure the user part is clean
+                let userPart = chatId.split('@')[0];
+                userPart = userPart.replace(/\D/g, '');
+                chatId = userPart + '@c.us';
             }
 
-            console.log(`Attempting to send to ${chatId}`);
+            console.log(`Attempting to send to Sanitized ID: ${chatId}`);
 
-            // Use getChatById first to ensure valid chat
-            const chat = await client.getChatById(chatId);
-            await chat.sendMessage(message);
+            // Use client.sendMessage directly for best compatibility
+            await client.sendMessage(chatId, message);
 
             console.log('Message sent successfully to', chatId);
         } catch (e) {

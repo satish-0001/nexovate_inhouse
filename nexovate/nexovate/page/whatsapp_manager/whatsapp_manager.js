@@ -368,13 +368,36 @@ function init_whatsapp_ui(page) {
 
     socket.on('message', (msg) => {
         // Use generic handler to avoid duplicates if both events fire
-        const chatId = msg.to; // Wait, let's use the unified one?
+        const chatId = msg.to;
         // Fallback or debug
+    });
+
+    socket.on('message_error', (data) => {
+        frappe.msgprint({
+            title: 'Message Failed',
+            message: `Could not send message: ${data.error}`,
+            indicator: 'red'
+        });
+        console.error('Message Send Error:', data);
     });
 
     // Event Listeners
     $('#btn-logout').on('click', () => {
-        frappe.confirm('Log out from WhatsApp?', () => socket.emit('logout'));
+        frappe.confirm('Log out from WhatsApp? This will restart the service.', () => {
+            // 1. Emit socket logout (Best effort)
+            socket.emit('logout');
+
+            // 2. Call server to kill process (Force restart)
+            frappe.call({
+                method: 'nexovate.utils.restart_whatsapp_service',
+                callback: function (r) {
+                    frappe.show_alert({ message: 'Service Restarting...', indicator: 'orange' });
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 3000);
+                }
+            });
+        });
     });
 
     $('#btn-refresh-chats').on('click', () => {
@@ -578,6 +601,7 @@ function init_whatsapp_ui(page) {
         scrollToBottom();
 
         // Send to backend
+        console.log('Sending message to', activeChatId, text);
         socket.emit('send_message', {
             chatId: activeChatId,
             message: text
